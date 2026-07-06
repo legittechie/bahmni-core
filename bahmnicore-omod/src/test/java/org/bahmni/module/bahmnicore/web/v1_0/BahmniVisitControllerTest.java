@@ -21,6 +21,8 @@ public class BahmniVisitControllerTest {
     private VisitService visitService;
     @Mock
     private BahmniEncounterTransactionService bahmniEncounterTransactionService;
+    @Mock
+    private org.bahmni.module.bahmnicore.billing.service.BillingVisitCloseValidator billingVisitCloseValidator;
 
     @InjectMocks
     private BahmniVisitController bahmniVisitController;

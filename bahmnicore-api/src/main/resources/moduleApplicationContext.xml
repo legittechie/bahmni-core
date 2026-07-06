@@ -133,6 +133,7 @@
             <list>
                 <ref bean="bahmniObservationSaveCommandImpl"/>
                 <ref bean="episodeEncounterCreateCommand"/>
+                <ref bean="serviceChargeEncounterPostSaveCommand"/>
             </list>
         </constructor-arg>
         <constructor-arg ref="bahmniEncounterTransactionMapper" />

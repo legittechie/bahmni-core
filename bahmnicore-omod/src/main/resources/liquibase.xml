@@ -4682,5 +4682,27 @@
         <comment>Update the wards list sql to optimize for MySQL 8 - Bahmni Standard 1.0</comment>
         <sqlFile path="V1_99_WardsListSql.sql"/>
     </changeSet>
+    <changeSet id="bahmni-core-20250706-billing-metadata" author="Bahmni">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from visit_attribute_type where name = 'Billing Status'</sqlCheck>
+        </preConditions>
+        <comment>Billing Status visit attribute for payment workflow gates</comment>
+        <sql>
+            INSERT INTO visit_attribute_type (name, datatype, creator, date_created, uuid, min_occurs, max_occurs)
+            VALUES ('Billing Status', 'org.openmrs.customdatatype.datatype.FreeTextDatatype', 1, now(), uuid(), 0, 1);
+        </sql>
+    </changeSet>
+    <changeSet id="bahmni-core-20250706-billing-order-types" author="Bahmni">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">select count(*) from order_type where name = 'Registration Charge'</sqlCheck>
+        </preConditions>
+        <comment>Service charge order types for registration and consultation billing</comment>
+        <sql>
+            INSERT INTO order_type (name, description, creator, date_created, uuid, java_class_name, retired)
+            VALUES ('Registration Charge', 'Registration fee service order', 1, now(), uuid(), 'org.openmrs.Order', 0);
+            INSERT INTO order_type (name, description, creator, date_created, uuid, java_class_name, retired)
+            VALUES ('Consultation Charge', 'Consultation fee service order', 1, now(), uuid(), 'org.openmrs.Order', 0);
+        </sql>
+    </changeSet>
 
 </databaseChangeLog>

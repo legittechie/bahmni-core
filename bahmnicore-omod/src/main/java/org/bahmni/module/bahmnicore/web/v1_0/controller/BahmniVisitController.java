@@ -1,6 +1,7 @@
 package org.bahmni.module.bahmnicore.web.v1_0.controller;
 
 import org.bahmni.module.bahmnicore.contract.visit.VisitSummary;
+import org.bahmni.module.bahmnicore.billing.service.BillingVisitCloseValidator;
 import org.bahmni.module.bahmnicore.mapper.BahmniVisitSummaryMapper;
 import org.bahmni.module.bahmnicore.service.BahmniVisitService;
 import org.openmrs.Encounter;
@@ -35,15 +36,19 @@ public class BahmniVisitController extends BaseRestController {
     private BahmniVisitService bahmniVisitService;
     private BahmniVisitSummaryMapper bahmniVisitSummaryMapper;
     private BahmniEncounterTransactionService bahmniEncounterTransactionService;
+    private BillingVisitCloseValidator billingVisitCloseValidator;
 
     public BahmniVisitController() {
     }
 
     @Autowired
-    public BahmniVisitController(VisitService visitService, BahmniVisitService bahmniVisitService, BahmniEncounterTransactionService bahmniEncounterTransactionService) {
+    public BahmniVisitController(VisitService visitService, BahmniVisitService bahmniVisitService,
+                                 BahmniEncounterTransactionService bahmniEncounterTransactionService,
+                                 BillingVisitCloseValidator billingVisitCloseValidator) {
         this.visitService = visitService;
         this.bahmniVisitService = bahmniVisitService;
         this.bahmniEncounterTransactionService = bahmniEncounterTransactionService;
+        this.billingVisitCloseValidator = billingVisitCloseValidator;
         this.bahmniVisitSummaryMapper = new BahmniVisitSummaryMapper();
     }
 
@@ -55,6 +60,7 @@ public class BahmniVisitController extends BaseRestController {
     }
 
     private Visit endVisit(String visitUuid) {
+        billingVisitCloseValidator.validateCloseVisit(visitUuid);
         Visit visit = visitService.getVisitByUuid(visitUuid);
         return visitService.endVisit(visit, null);
     }
